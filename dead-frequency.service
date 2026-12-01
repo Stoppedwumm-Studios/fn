@@ -1,0 +1,19 @@
+[Unit]
+Description=Dead Frequency multiplayer game
+After=network.target
+
+[Service]
+Type=notify
+NotifyAccess=all
+TimeoutStartSec=15s
+DynamicUser=yes
+WorkingDirectory=/opt/dead-frequency/current
+EnvironmentFile=/etc/dead-frequency.env
+ExecStart=/usr/bin/node /opt/dead-frequency/current/server.js
+Restart=on-failure
+RestartSec=2s
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

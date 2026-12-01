@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111713">
+  <title>Dead Frequency</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/client.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="station">BLACKRIDGE RELAY STATION</p>
+      <h1>Dead Frequency</h1>
+      <p class="lede">The station has gone dark. Get six emergency signals through before the grid shuts down.</p>
+    </header>
+
+    <section id="entry" class="panel" aria-labelledby="entry-title">
+      <h2 id="entry-title">Open a channel</h2>
+      <p>Play with one partner. Use a voice call or sit close enough to talk.</p>
+      <button id="create" type="button">Host a session</button>
+      <form id="join">
+        <label for="code">Room code</label>
+        <div class="join-row">
+          <input id="code" name="code" autocomplete="off" autocapitalize="characters" maxlength="6" minlength="6" spellcheck="false" required>
+          <button type="submit">Join</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="room" class="panel" aria-labelledby="role" hidden>
+      <div class="room-top">
+        <p>Room <strong id="room-code"></strong></p>
+        <button id="leave" type="button" class="quiet">Leave</button>
+      </div>
+      <h2 id="role"></h2>
+      <p id="partner"></p>
+      <p id="briefing"></p>
+      <button id="start" type="button" hidden>Start shift</button>
+
+      <section id="shift" aria-label="Shift progress" hidden>
+        <div class="metrics">
+          <div>Sent <strong id="score"></strong></div>
+          <div>Faults <strong id="faults"></strong></div>
+          <div id="clock-label">Time left <strong id="clock"></strong></div>
+        </div>
+        <p id="status" role="status"></p>
+        <p id="sequence" class="sequence" hidden></p>
+
+        <div id="console" hidden>
+          <p>Relay order <strong id="selection">—</strong></p>
+          <div id="relays" class="relays" aria-label="Relay selection">
+            <button type="button" data-relay="North" aria-pressed="false">North</button>
+            <button type="button" data-relay="East" aria-pressed="false">East</button>
+            <button type="button" data-relay="South" aria-pressed="false">South</button>
+            <button type="button" data-relay="West" aria-pressed="false">West</button>
+          </div>
+          <div class="actions">
+            <button id="send" type="button">Transmit</button>
+            <button id="clear" type="button" class="quiet">Clear order</button>
+          </div>
+        </div>
+      </section>
+    </section>
+    <p id="notice" role="status"></p>
+  </main>
+</body>
+</html>

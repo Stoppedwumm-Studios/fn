@@ -1,0 +1,8 @@
+{
+  "name": "dead-frequency",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A two-player browser horror game about restoring an emergency signal",
+  "engines": { "node": ">=18" },
+  "scripts": { "start": "node server.js" }
+}
